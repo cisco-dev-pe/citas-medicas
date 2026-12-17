@@ -1,0 +1,122 @@
+<div class="container">
+
+  <button class="btn-volver" routerLink="/admin/dashboard">
+    ← Volver al dashboard
+  </button>
+
+  <h1>Gestión de citas</h1>
+  <p>Administración y agendamiento de citas médicas.</p>
+
+  <button class="btn-nuevo" (click)="abrirFormulario()">
+    + Nueva cita
+  </button>
+
+  <div class="formulario" *ngIf="mostrarFormulario">
+
+    <h2>{{ modoEdicion ? 'Editar cita' : 'Registrar cita' }}</h2>
+
+    <form>
+
+      <div>
+        <label>Paciente</label>
+        <select [(ngModel)]="nuevaCita.pacienteId" name="pacienteId">
+          <option [ngValue]="0">Seleccionar paciente</option>
+          <option *ngFor="let paciente of pacientes" [ngValue]="paciente.id">
+            {{ paciente.nombres }} {{ paciente.apellidos }}
+          </option>
+        </select>
+      </div>
+
+      <div>
+        <label>Médico</label>
+        <select [(ngModel)]="nuevaCita.medicoId" name="medicoId">
+          <option [ngValue]="0">Seleccionar médico</option>
+          <option *ngFor="let medico of medicos" [ngValue]="medico.id">
+            {{ medico.nombres }} {{ medico.apellidos }} ({{ medico.especialidad || 'General' }})
+          </option>
+        </select>
+      </div>
+
+      <div>
+        <label>Fecha</label>
+        <input type="date" [(ngModel)]="nuevaCita.fecha" name="fecha">
+      </div>
+
+      <div>
+        <label>Hora</label>
+        <input type="time" [(ngModel)]="nuevaCita.hora" name="hora">
+      </div>
+
+      <div>
+        <label>Motivo</label>
+        <input type="text" [(ngModel)]="nuevaCita.motivo" name="motivo" placeholder="Ej. Consulta general">
+      </div>
+
+      <button type="button" (click)="modoEdicion ? actualizarCita() : registrarCita()">
+        {{ modoEdicion ? 'Actualizar cita' : 'Guardar cita' }}
+      </button>
+
+      <button type="button" (click)="cancelarFormulario()">
+        Cancelar
+      </button>
+
+    </form>
+
+  </div>
+
+  <div class="table-container">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Paciente</th>
+          <th>Médico</th>
+          <th>Fecha</th>
+          <th>Hora</th>
+          <th>Motivo</th>
+          <th>Estado</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let cita of citas">
+          <td>{{ cita.id }}</td>
+          <td>{{ cita.nombrePaciente }}</td>
+          <td>{{ cita.nombreMedico }}</td>
+          <td>{{ cita.fecha }}</td>
+          <td>{{ cita.hora }}</td>
+          <td>{{ cita.motivo }}</td>
+          <td>{{ cita.estado }}</td>
+          <td>
+            <button (click)="editarCita(cita)">
+              Editar
+            </button>
+            <button (click)="cancelarCita(cita)">
+              Cancelar
+            </button>
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <p *ngIf="cargando">
+      Cargando citas...
+    </p>
+
+    <p *ngIf="!cargando && citas.length === 0 && !mensaje">
+      No hay citas registradas.
+    </p>
+
+    <p *ngIf="mensaje">
+      {{ mensaje }}
+    </p>
+
+  </div>
+
+</div>

@@ -1,0 +1,134 @@
+<div class="container">
+
+  <button class="btn-volver" routerLink="/admin/dashboard">
+    ← Volver al dashboard
+  </button>
+  <h1>Gestión de médicos</h1>
+  <p>Administración del personal médico de la clínica.</p>
+
+<button class="btn-nuevo" (click)="abrirFormulario()">
+  + Nuevo médico
+</button>
+
+  <div class="formulario" *ngIf="mostrarFormulario">
+
+  <h2>{{ modoEdicion ? 'Editar médico' : 'Registrar médico' }}</h2>
+
+  <form>
+
+    <div>
+      <label>Nombres</label>
+      <input type="text" [(ngModel)]="nuevoMedico.nombres" name="nombres">
+    </div>
+
+    <div>
+      <label>Apellidos</label>
+      <input type="text" [(ngModel)]="nuevoMedico.apellidos" name="apellidos">
+    </div>
+
+    <div>
+      <label>CMP</label>
+      <input type="text" [(ngModel)]="nuevoMedico.cmp" name="cmp">
+    </div>
+
+    <div>
+      <label>Teléfono</label>
+      <input type="text" [(ngModel)]="nuevoMedico.telefono" name="telefono">
+    </div>
+
+    <div>
+      <label>Correo</label>
+      <input type="email" [(ngModel)]="nuevoMedico.correo" name="correo">
+    </div>
+
+    <div>
+      <label>Especialidad</label>
+
+      <select [(ngModel)]="nuevoMedico.especialidadId" name="especialidad">
+
+        <option [ngValue]="0">Seleccionar especialidad</option>
+
+        <option *ngFor="let especialidad of especialidades"
+                [ngValue]="especialidad.id">
+
+          {{ especialidad.nombre }}
+
+        </option>
+
+      </select>
+    </div>
+
+    <button type="button"
+        (click)="modoEdicion ? actualizarMedico() : registrarMedico()">
+
+      {{ modoEdicion ? 'Actualizar médico' : 'Guardar médico' }}
+
+    </button>
+
+    <button type="button" (click)="cancelarFormulario()">
+      Cancelar
+    </button>
+
+  </form>
+
+</div>
+  <div class="table-container">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombres</th>
+          <th>Apellidos</th>
+          <th>CMP</th>
+          <th>Teléfono</th>
+          <th>Correo</th>
+          <th>Estado</th>
+          <th>Especialidad</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let medico of medicos">
+
+          <td>{{ medico.id }}</td>
+          <td>{{ medico.nombres }}</td>
+          <td>{{ medico.apellidos }}</td>
+          <td>{{ medico.cmp }}</td>
+          <td>{{ medico.telefono }}</td>
+          <td>{{ medico.correo }}</td>
+          <td>{{ medico.activo ? 'Activo' : 'Inactivo' }}</td>
+          <td>{{ medico.especialidad || 'Sin especialidad' }}</td>
+          <td>
+            <button (click)="editarMedico(medico)">
+              Editar
+            </button>
+
+            <button (click)="desactivarMedico(medico)">
+              Desactivar
+            </button>
+          </td>
+        </tr>
+
+      </tbody>
+
+    </table>
+
+    <p *ngIf="cargando">
+      Cargando médicos...
+    </p>
+
+    <p *ngIf="!cargando && medicos.length === 0 && !mensaje">
+      No hay médicos registrados.
+    </p>
+
+    <p *ngIf="mensaje">
+      {{ mensaje }}
+    </p>
+
+  </div>
+
+</div>

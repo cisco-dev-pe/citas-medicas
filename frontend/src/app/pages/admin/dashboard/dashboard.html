@@ -1,0 +1,87 @@
+<div class="dashboard-container">
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <h2>Clinica<span>+</span></h2>
+      <small>Panel administrativo</small>
+    </div>
+
+    <nav>
+      <a routerLink="/admin/dashboard" class="active">
+        🏠 Inicio
+      </a>
+
+      <a>
+        📅 Citas
+      </a>
+
+      <a routerLink="/admin/medicos">
+        👨‍⚕️ Médicos
+      </a>
+
+      <a routerLink="/admin/pacientes">
+        🧑‍🤝‍🧑 Pacientes
+      </a>
+
+      <a>
+        🩺 Especialidades
+      </a>
+    </nav>
+
+    <button class="logout-button" (click)="cerrarSesion()">
+      Cerrar sesión
+    </button>
+
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h1>Panel de administración</h1>
+        <p>Bienvenido al sistema de gestión de citas médicas.</p>
+      </div>
+
+      <div class="user-info">
+        <span>Administrador</span>
+        <div class="avatar">A</div>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <h2>¡Hola, {{ usuario }}!</h2>
+      <p>Este es el resumen general de tu clínica.</p>
+    </section>
+
+    <section class="stats">
+
+      <article class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div>
+          <p>Total de citas</p>
+          <h2>--</h2>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon">👨‍⚕️</div>
+        <div>
+          <p>Médicos registrados</p>
+          <h2>--</h2>
+        </div>
+      </article>
+
+      <article class="stat-card">
+        <div class="stat-icon">🧑‍🤝‍🧑</div>
+        <div>
+          <p>Pacientes registrados</p>
+          <h2>--</h2>
+        </div>
+      </article>
+
+    </section>
+
+  </main>
+
+</div>
