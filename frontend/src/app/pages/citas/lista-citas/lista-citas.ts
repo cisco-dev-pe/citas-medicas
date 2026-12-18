@@ -139,7 +139,7 @@ export class ListaCitas implements OnInit {
     this.medicoService.listar().subscribe({
 
       next: (respuesta) => {
-        this.medicos = respuesta;
+        this.medicos = respuesta.filter(m => m.activo);
         this.cdr.detectChanges();
       },
 

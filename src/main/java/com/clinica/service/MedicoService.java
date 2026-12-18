@@ -27,11 +27,10 @@ public class MedicoService {
 
     @Transactional(readOnly = true)
     public List<MedicoResponse> listar() {
-    	return medicoRepository.findAll()
-    	        .stream()
-    	        .filter(Medico::isActivo)
-    	        .map(this::convertirAResponse)
-    	        .toList();
+        return medicoRepository.findAll()
+                .stream()
+                .map(this::convertirAResponse)
+                .toList();
     }
 
     @Transactional(readOnly = true)
@@ -72,9 +71,14 @@ public class MedicoService {
         medicoRepository.save(medico);
     }
 
+    public MedicoResponse activar(Long id) {
+        Medico medico = obtenerMedico(id);
+        medico.setActivo(true);
+        return convertirAResponse(medicoRepository.save(medico));
+    }
+
     private Medico obtenerMedico(Long id) {
         return medicoRepository.findById(id)
-                .filter(Medico::isActivo)
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND, "Médico no encontrado"));
     }

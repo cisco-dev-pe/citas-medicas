@@ -153,15 +153,19 @@
           <td>{{ medico.cmp }}</td>
           <td>{{ medico.telefono }}</td>
           <td>{{ medico.correo }}</td>
-          <td>{{ medico.activo ? 'Activo' : 'Inactivo' }}</td>
+          <td [class.inactivo]="!medico.activo">{{ medico.activo ? 'Activo' : 'Inactivo' }}</td>
           <td>{{ medico.especialidad || 'Sin especialidad' }}</td>
           <td>
             <button (click)="editarMedico(medico)">
               Editar
             </button>
 
-            <button (click)="desactivarMedico(medico)">
+            <button *ngIf="medico.activo" class="btn-desactivar" (click)="desactivarMedico(medico)">
               Desactivar
+            </button>
+
+            <button *ngIf="!medico.activo" class="btn-activar" (click)="activarMedico(medico)">
+              Activar
             </button>
           </td>
         </tr>

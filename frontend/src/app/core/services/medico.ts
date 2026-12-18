@@ -40,6 +40,10 @@ export class MedicoService {
     return this.http.put<Medico>(`${this.apiUrl}/${id}`, this.construirDatos(medico));
   }
 
+  activar(id: number): Observable<Medico> {
+    return this.http.patch<Medico>(`${this.apiUrl}/${id}/activar`, {});
+  }
+
   eliminar(id: number): Observable<void> {
     return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }

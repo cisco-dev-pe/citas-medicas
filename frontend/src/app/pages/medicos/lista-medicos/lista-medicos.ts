@@ -268,4 +268,25 @@ export class ListaMedicos implements OnInit {
 
   }
 
+  activarMedico(medico: Medico): void {
+
+    if (!medico.id) {
+      return;
+    }
+
+    this.medicoService.activar(medico.id).subscribe({
+
+      next: () => {
+        this.listarMedicos();
+        this.notificar('Médico activado correctamente.', false);
+      },
+
+      error: (error) => {
+        this.notificar(mensajeError(error, 'No se pudo activar el médico.'), true);
+      }
+
+    });
+
+  }
+
 }

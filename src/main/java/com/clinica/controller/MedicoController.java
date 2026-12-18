@@ -50,7 +50,13 @@ public class MedicoController {
         return ResponseEntity.ok(medicoService.actualizar(id, request));
     }
 
-    // ELIMINAR MÉDICO
+    // ACTIVAR MÉDICO
+    @PatchMapping("/{id}/activar")
+    public ResponseEntity<MedicoResponse> activar(@PathVariable Long id) {
+        return ResponseEntity.ok(medicoService.activar(id));
+    }
+
+    // DESACTIVAR MÉDICO (borrado lógico)
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         medicoService.eliminar(id);

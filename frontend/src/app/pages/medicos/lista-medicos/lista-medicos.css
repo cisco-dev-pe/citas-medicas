@@ -189,13 +189,28 @@ td button:first-child:hover {
 }
 
 /* BOTÓN DESACTIVAR */
-td button:last-child {
+td button.btn-desactivar {
   background: #fee2e2;
   color: #b91c1c;
 }
 
-td button:last-child:hover {
+td button.btn-desactivar:hover {
   background: #fecaca;
+}
+
+/* BOTÓN ACTIVAR */
+td button.btn-activar {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+td button.btn-activar:hover {
+  background: #bbf7d0;
+}
+
+td.inactivo {
+  color: #b91c1c;
+  font-weight: 600;
 }
 
 /* MENSAJES */
