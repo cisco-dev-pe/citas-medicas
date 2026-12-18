@@ -1,0 +1,40 @@
+<div class="container">
+
+  <button class="btn-volver" routerLink="/admin/dashboard">
+    ← Volver al dashboard
+  </button>
+
+  <h1>Especialidades</h1>
+  <p>Especialidades médicas disponibles en la clínica.</p>
+
+  <div class="table-container">
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nombre</th>
+          <th>Descripción</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let especialidad of especialidades">
+          <td>{{ especialidad.id }}</td>
+          <td>{{ especialidad.nombre }}</td>
+          <td>{{ especialidad.descripcion || 'Sin descripción' }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="cargando">Cargando especialidades...</p>
+
+    <p *ngIf="!cargando && especialidades.length === 0 && !mensaje">
+      No hay especialidades registradas.
+    </p>
+
+    <p *ngIf="mensaje">{{ mensaje }}</p>
+
+  </div>
+
+</div>

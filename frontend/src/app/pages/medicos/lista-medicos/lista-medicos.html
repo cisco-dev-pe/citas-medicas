@@ -3,75 +3,128 @@
   <button class="btn-volver" routerLink="/admin/dashboard">
     ← Volver al dashboard
   </button>
+
   <h1>Gestión de médicos</h1>
   <p>Administración del personal médico de la clínica.</p>
 
-<button class="btn-nuevo" (click)="abrirFormulario()">
-  + Nuevo médico
-</button>
+  <button class="btn-nuevo" (click)="abrirFormulario()">
+    + Nuevo médico
+  </button>
+
+  <div class="mensaje" [class.error]="mensajeEsError" [class.exito]="!mensajeEsError" *ngIf="mensaje">
+    {{ mensaje }}
+  </div>
 
   <div class="formulario" *ngIf="mostrarFormulario">
 
-  <h2>{{ modoEdicion ? 'Editar médico' : 'Registrar médico' }}</h2>
+    <h2>{{ modoEdicion ? 'Editar médico' : 'Registrar médico' }}</h2>
 
-  <form>
+    <form>
 
-    <div>
-      <label>Nombres</label>
-      <input type="text" [(ngModel)]="nuevoMedico.nombres" name="nombres">
-    </div>
+      <div>
+        <label>Nombres</label>
+        <input
+          type="text"
+          appSoloLetras
+          maxlength="60"
+          [(ngModel)]="nuevoMedico.nombres"
+          (blur)="tocar('nombres')"
+          [class.invalido]="mostrarError('nombres')"
+          name="nombres">
+        <small class="error-campo" *ngIf="mostrarError('nombres')">{{ errores['nombres'] }}</small>
+      </div>
 
-    <div>
-      <label>Apellidos</label>
-      <input type="text" [(ngModel)]="nuevoMedico.apellidos" name="apellidos">
-    </div>
+      <div>
+        <label>Apellidos</label>
+        <input
+          type="text"
+          appSoloLetras
+          maxlength="60"
+          [(ngModel)]="nuevoMedico.apellidos"
+          (blur)="tocar('apellidos')"
+          [class.invalido]="mostrarError('apellidos')"
+          name="apellidos">
+        <small class="error-campo" *ngIf="mostrarError('apellidos')">{{ errores['apellidos'] }}</small>
+      </div>
 
-    <div>
-      <label>CMP</label>
-      <input type="text" [(ngModel)]="nuevoMedico.cmp" name="cmp">
-    </div>
+      <div>
+        <label>CMP</label>
+        <input
+          type="text"
+          inputmode="numeric"
+          maxlength="6"
+          appSoloNumeros
+          [(ngModel)]="nuevoMedico.cmp"
+          (blur)="tocar('cmp')"
+          [class.invalido]="mostrarError('cmp')"
+          name="cmp"
+          placeholder="4 a 6 dígitos">
+        <small class="error-campo" *ngIf="mostrarError('cmp')">{{ errores['cmp'] }}</small>
+      </div>
 
-    <div>
-      <label>Teléfono</label>
-      <input type="text" [(ngModel)]="nuevoMedico.telefono" name="telefono">
-    </div>
+      <div>
+        <label>Teléfono</label>
+        <input
+          type="text"
+          inputmode="numeric"
+          maxlength="9"
+          appSoloNumeros
+          [(ngModel)]="nuevoMedico.telefono"
+          (blur)="tocar('telefono')"
+          [class.invalido]="mostrarError('telefono')"
+          name="telefono"
+          placeholder="9 dígitos">
+        <small class="error-campo" *ngIf="mostrarError('telefono')">{{ errores['telefono'] }}</small>
+      </div>
 
-    <div>
-      <label>Correo</label>
-      <input type="email" [(ngModel)]="nuevoMedico.correo" name="correo">
-    </div>
+      <div>
+        <label>Correo</label>
+        <input
+          type="email"
+          maxlength="120"
+          [(ngModel)]="nuevoMedico.correo"
+          (blur)="tocar('correo')"
+          [class.invalido]="mostrarError('correo')"
+          name="correo"
+          placeholder="doctor@correo.com">
+        <small class="error-campo" *ngIf="mostrarError('correo')">{{ errores['correo'] }}</small>
+      </div>
 
-    <div>
-      <label>Especialidad</label>
+      <div>
+        <label>Especialidad</label>
 
-      <select [(ngModel)]="nuevoMedico.especialidadId" name="especialidad">
+        <select
+          [(ngModel)]="nuevoMedico.especialidadId"
+          (blur)="tocar('especialidadId')"
+          (change)="tocar('especialidadId')"
+          [class.invalido]="mostrarError('especialidadId')"
+          name="especialidad">
 
-        <option [ngValue]="0">Seleccionar especialidad</option>
+          <option [ngValue]="0">Seleccionar especialidad</option>
 
-        <option *ngFor="let especialidad of especialidades"
-                [ngValue]="especialidad.id">
+          <option *ngFor="let especialidad of especialidades" [ngValue]="especialidad.id">
+            {{ especialidad.nombre }}
+          </option>
 
-          {{ especialidad.nombre }}
+        </select>
+        <small class="error-campo" *ngIf="mostrarError('especialidadId')">{{ errores['especialidadId'] }}</small>
+      </div>
 
-        </option>
+      <button
+        type="button"
+        [disabled]="!formularioValido || guardando"
+        (click)="guardarMedico()">
+        {{ modoEdicion ? 'Actualizar médico' : 'Guardar médico' }}
+      </button>
 
-      </select>
-    </div>
+      <button type="button" (click)="cancelarFormulario()">
+        Cancelar
+      </button>
 
-    <button type="button"
-        (click)="modoEdicion ? actualizarMedico() : registrarMedico()">
+    </form>
 
-      {{ modoEdicion ? 'Actualizar médico' : 'Guardar médico' }}
+  </div>
 
-    </button>
-
-    <button type="button" (click)="cancelarFormulario()">
-      Cancelar
-    </button>
-
-  </form>
-
-</div>
   <div class="table-container">
 
     <table>
@@ -121,12 +174,8 @@
       Cargando médicos...
     </p>
 
-    <p *ngIf="!cargando && medicos.length === 0 && !mensaje">
+    <p *ngIf="!cargando && medicos.length === 0">
       No hay médicos registrados.
-    </p>
-
-    <p *ngIf="mensaje">
-      {{ mensaje }}
     </p>
 
   </div>

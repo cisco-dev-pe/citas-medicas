@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import com.clinica.dto.LoginRequest;
 import com.clinica.dto.LoginResponse;
 import com.clinica.dto.RegistroRequest;
+import com.clinica.dto.RegistroUsuarioRequest;
 import com.clinica.entity.Usuario;
 import com.clinica.repository.UsuarioRepository;
 
@@ -43,6 +44,10 @@ public class AuthService {
             throw new IllegalArgumentException("El usuario ya existe");
         }
 
+        if (usuarioRepository.existsByPacienteId(request.getPacienteId())) {
+            throw new IllegalArgumentException("El paciente ya tiene una cuenta de acceso");
+        }
+
         // Buscar al paciente activo
         Paciente paciente = pacienteRepository.findById(request.getPacienteId())
                 .filter(Paciente::getActivo)
@@ -60,6 +65,23 @@ public class AuthService {
 
         // Vincular usuario con paciente
         usuario.setPaciente(paciente);
+
+        usuarioRepository.save(usuario);
+    }
+
+    public void registrarUsuario(RegistroUsuarioRequest request) {
+
+        String username = request.getUsername().trim();
+
+        if (usuarioRepository.findByUsername(username).isPresent()) {
+            throw new IllegalArgumentException("El usuario ya existe");
+        }
+
+        Usuario usuario = new Usuario();
+
+        usuario.setUsername(username);
+        usuario.setPassword(passwordEncoder.encode(request.getPassword()));
+        usuario.setRol(request.getRol());
 
         usuarioRepository.save(usuario);
     }

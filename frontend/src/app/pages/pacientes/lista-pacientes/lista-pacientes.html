@@ -1,15 +1,19 @@
 <div class="container">
 
-    <button class="btn-volver" routerLink="/admin/dashboard">
-        ← Volver al dashboard
-    </button>
+  <button class="btn-volver" routerLink="/admin/dashboard">
+    ← Volver al dashboard
+  </button>
 
   <h1>Gestión de pacientes</h1>
   <p>Administración de los pacientes registrados en la clínica.</p>
 
-  <button class="btn-nuevo" (click)="mostrarFormulario = !mostrarFormulario">
+  <button class="btn-nuevo" (click)="abrirFormulario()">
     + Nuevo paciente
   </button>
+
+  <div class="mensaje" [class.error]="mensajeEsError" [class.exito]="!mensajeEsError" *ngIf="mensaje">
+    {{ mensaje }}
+  </div>
 
   <!-- FORMULARIO -->
   <div class="formulario" *ngIf="mostrarFormulario">
@@ -22,64 +26,92 @@
         <label>Nombres</label>
         <input
           type="text"
+          appSoloLetras
+          maxlength="100"
           [(ngModel)]="nuevoPaciente.nombres"
+          (blur)="tocar('nombres')"
+          [class.invalido]="mostrarError('nombres')"
           name="nombres"
           placeholder="Ingrese los nombres">
+        <small class="error-campo" *ngIf="mostrarError('nombres')">{{ errores['nombres'] }}</small>
       </div>
 
       <div>
         <label>Apellidos</label>
         <input
           type="text"
+          appSoloLetras
+          maxlength="100"
           [(ngModel)]="nuevoPaciente.apellidos"
+          (blur)="tocar('apellidos')"
+          [class.invalido]="mostrarError('apellidos')"
           name="apellidos"
           placeholder="Ingrese los apellidos">
-      </div>
-
-      <div>
-        <label>Edad</label>
-        <input
-          type="number"
-          [(ngModel)]="nuevoPaciente.edad"
-          name="edad"
-          min="0">
+        <small class="error-campo" *ngIf="mostrarError('apellidos')">{{ errores['apellidos'] }}</small>
       </div>
 
       <div>
         <label>Fecha de nacimiento</label>
         <input
           type="date"
-          [(ngModel)]="nuevoPaciente.fechaNacimiento"
+          min="1900-01-01"
+          [max]="hoy"
+          [ngModel]="nuevoPaciente.fechaNacimiento"
+          (ngModelChange)="cambiarFecha($event)"
+          (blur)="tocar('fechaNacimiento')"
+          [class.invalido]="mostrarError('fechaNacimiento')"
           name="fechaNacimiento">
+        <small class="error-campo" *ngIf="mostrarError('fechaNacimiento')">{{ errores['fechaNacimiento'] }}</small>
+      </div>
+
+      <div>
+        <label>Edad (se calcula automáticamente)</label>
+        <input
+          type="number"
+          [value]="nuevoPaciente.edad"
+          name="edad"
+          readonly
+          tabindex="-1">
       </div>
 
       <div>
         <label>Teléfono</label>
         <input
           type="text"
+          inputmode="numeric"
+          maxlength="9"
+          appSoloNumeros
           [(ngModel)]="nuevoPaciente.numero"
+          (blur)="tocar('numero')"
+          [class.invalido]="mostrarError('numero')"
           name="numero"
-          placeholder="Número de contacto">
+          placeholder="9 dígitos">
+        <small class="error-campo" *ngIf="mostrarError('numero')">{{ errores['numero'] }}</small>
       </div>
 
       <div>
         <label>Dirección</label>
         <input
           type="text"
+          maxlength="200"
           [(ngModel)]="nuevoPaciente.direccion"
+          (blur)="tocar('direccion')"
+          [class.invalido]="mostrarError('direccion')"
           name="direccion"
           placeholder="Dirección del paciente">
+        <small class="error-campo" *ngIf="mostrarError('direccion')">{{ errores['direccion'] }}</small>
       </div>
 
-        <button
-            type="button"
-            (click)="modoEdicion ? actualizarPaciente() : registrarPaciente()">
-                {{ modoEdicion ? 'Actualizar paciente' : 'Guardar paciente' }}
-        </button>
+      <button
+        type="button"
+        [disabled]="!formularioValido || guardando"
+        (click)="guardarPaciente()">
+        {{ modoEdicion ? 'Actualizar paciente' : 'Guardar paciente' }}
+      </button>
 
-        <button type="button" (click)="cancelarFormulario()">
-            Cancelar
-        </button>
+      <button type="button" (click)="cancelarFormulario()">
+        Cancelar
+      </button>
 
     </form>
 
@@ -87,34 +119,60 @@
 
   <!-- CUENTA DE ACCESO -->
   <div class="formulario" *ngIf="mostrarCuenta">
+
     <h2>Crear cuenta de paciente</h2>
 
     <form>
+
       <div>
         <label>Paciente</label>
-        <select [(ngModel)]="cuenta.pacienteId" name="pacienteId">
+        <select
+          [(ngModel)]="cuenta.pacienteId"
+          (blur)="tocarCuenta('pacienteId')"
+          [class.invalido]="mostrarErrorCuenta('pacienteId')"
+          name="pacienteId">
           <option [ngValue]="null">Seleccione un paciente</option>
           <option *ngFor="let p of pacientes" [ngValue]="p.id">
             {{ p.nombres }} {{ p.apellidos }}
           </option>
         </select>
+        <small class="error-campo" *ngIf="mostrarErrorCuenta('pacienteId')">{{ erroresCuenta['pacienteId'] }}</small>
       </div>
 
       <div>
         <label>Usuario</label>
-        <input type="text" [(ngModel)]="cuenta.username" name="username" autocomplete="off">
+        <input
+          type="text"
+          maxlength="50"
+          autocomplete="off"
+          [(ngModel)]="cuenta.username"
+          (blur)="tocarCuenta('username')"
+          [class.invalido]="mostrarErrorCuenta('username')"
+          name="username">
+        <small class="error-campo" *ngIf="mostrarErrorCuenta('username')">{{ erroresCuenta['username'] }}</small>
       </div>
 
       <div>
         <label>Contraseña</label>
-        <input type="password" [(ngModel)]="cuenta.password" name="password" autocomplete="new-password">
+        <input
+          type="password"
+          autocomplete="new-password"
+          [(ngModel)]="cuenta.password"
+          (blur)="tocarCuenta('password')"
+          [class.invalido]="mostrarErrorCuenta('password')"
+          name="password">
+        <small class="error-campo" *ngIf="mostrarErrorCuenta('password')">{{ erroresCuenta['password'] }}</small>
       </div>
 
-      <button type="button" (click)="crearCuenta()">Crear cuenta</button>
+      <button type="button" [disabled]="!cuentaValida" (click)="crearCuenta()">Crear cuenta</button>
       <button type="button" (click)="mostrarCuenta = false">Cerrar</button>
+
     </form>
 
-    <p *ngIf="mensajeCuenta">{{ mensajeCuenta }}</p>
+    <div class="mensaje" [class.error]="mensajeCuentaEsError" [class.exito]="!mensajeCuentaEsError" *ngIf="mensajeCuenta">
+      {{ mensajeCuenta }}
+    </div>
+
   </div>
 
   <!-- TABLA -->
@@ -148,17 +206,17 @@
           <td>{{ paciente.direccion || 'Sin dirección' }}</td>
           <td class="acciones">
             <button class="btn-editar" (click)="editarPaciente(paciente)">
-                Editar
+              Editar
             </button>
 
             <button (click)="abrirCuenta(paciente)">
-                Crear cuenta
+              Crear cuenta
             </button>
 
             <button class="btn-desactivar" (click)="desactivarPaciente(paciente)">
-                Desactivar
+              Desactivar
             </button>
-        </td>
+          </td>
         </tr>
 
       </tbody>
@@ -167,11 +225,9 @@
 
     <p *ngIf="cargando">Cargando pacientes...</p>
 
-    <p *ngIf="!cargando && pacientes.length === 0 && !mensaje">
+    <p *ngIf="!cargando && pacientes.length === 0">
       No hay pacientes registrados.
     </p>
-
-    <p *ngIf="mensaje">{{ mensaje }}</p>
 
   </div>
 

@@ -1,0 +1,71 @@
+<div class="container">
+
+  <button class="btn-volver" routerLink="/admin/dashboard">
+    ← Volver al dashboard
+  </button>
+
+  <h1>Registrar nuevo usuario</h1>
+  <p>Crea cuentas de acceso al sistema y elige su rol.</p>
+
+  <div class="mensaje" [class.error]="mensajeEsError" [class.exito]="!mensajeEsError" *ngIf="mensaje">
+    {{ mensaje }}
+  </div>
+
+  <div class="formulario">
+
+    <h2>Datos del usuario</h2>
+
+    <form>
+
+      <div>
+        <label>Usuario</label>
+        <input
+          type="text"
+          maxlength="50"
+          autocomplete="off"
+          [(ngModel)]="usuario.username"
+          (blur)="tocar('username')"
+          [class.invalido]="mostrarError('username')"
+          name="username"
+          placeholder="Mínimo 4 caracteres">
+        <small class="error-campo" *ngIf="mostrarError('username')">{{ errores['username'] }}</small>
+      </div>
+
+      <div>
+        <label>Contraseña</label>
+        <input
+          type="password"
+          autocomplete="new-password"
+          [(ngModel)]="usuario.password"
+          (blur)="tocar('password')"
+          [class.invalido]="mostrarError('password')"
+          name="password"
+          placeholder="Mínimo 6 caracteres">
+        <small class="error-campo" *ngIf="mostrarError('password')">{{ errores['password'] }}</small>
+      </div>
+
+      <div>
+        <label>Rol</label>
+        <select [(ngModel)]="usuario.rol" name="rol">
+          <option value="USER">USER (paciente)</option>
+          <option value="ADMIN">ADMIN (administrador)</option>
+        </select>
+      </div>
+
+      <button
+        type="button"
+        [disabled]="!formularioValido || guardando"
+        (click)="guardarUsuario()">
+        Crear usuario
+      </button>
+
+    </form>
+
+    <p class="nota">
+      Para que un paciente pueda agendar citas, crea su cuenta desde
+      <strong>Pacientes → Crear cuenta</strong>, que la vincula con su ficha.
+    </p>
+
+  </div>
+
+</div>

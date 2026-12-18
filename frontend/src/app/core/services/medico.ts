@@ -1,8 +1,7 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { Medico } from '../../shared/models/medico';
-import { Auth } from './auth';
 
 @Injectable({
   providedIn: 'root'
@@ -11,58 +10,38 @@ export class MedicoService {
 
   private apiUrl = 'http://localhost:8081/api/medicos';
 
-  constructor(
-    private http: HttpClient,
-    private authService: Auth
-  ) {}
+  constructor(private http: HttpClient) {}
 
-  private obtenerHeaders(): HttpHeaders {
-    const token = this.authService.obtenerToken();
-
-    return new HttpHeaders({
-      Authorization: `Bearer ${token}`,
-      'Content-Type': 'application/json'
-    });
+  private construirDatos(medico: Medico) {
+    return {
+      nombres: medico.nombres,
+      apellidos: medico.apellidos,
+      cmp: medico.cmp,
+      telefono: medico.telefono,
+      correo: medico.correo,
+      activo: medico.activo,
+      especialidadId: medico.especialidadId
+    };
   }
 
   listar(): Observable<Medico[]> {
-    return this.http.get<Medico[]>(this.apiUrl, {
-      headers: this.obtenerHeaders()
-    });
+    return this.http.get<Medico[]>(this.apiUrl);
   }
 
   buscarPorId(id: number): Observable<Medico> {
-    return this.http.get<Medico>(`${this.apiUrl}/${id}`, {
-      headers: this.obtenerHeaders()
-    });
+    return this.http.get<Medico>(`${this.apiUrl}/${id}`);
   }
 
-registrar(medico: Medico): Observable<Medico> {
-
-  const datos = {
-    nombres: medico.nombres,
-    apellidos: medico.apellidos,
-    cmp: medico.cmp,
-    telefono: medico.telefono,
-    correo: medico.correo,
-    especialidadId: medico.especialidadId
-  };
-
-  return this.http.post<Medico>(this.apiUrl, datos, {
-    headers: this.obtenerHeaders()
-  });
-}
+  registrar(medico: Medico): Observable<Medico> {
+    return this.http.post<Medico>(this.apiUrl, this.construirDatos(medico));
+  }
 
   actualizar(id: number, medico: Medico): Observable<Medico> {
-    return this.http.put<Medico>(`${this.apiUrl}/${id}`, medico, {
-      headers: this.obtenerHeaders()
-    });
+    return this.http.put<Medico>(`${this.apiUrl}/${id}`, this.construirDatos(medico));
   }
 
   eliminar(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`, {
-      headers: this.obtenerHeaders()
-    });
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
-  
+
 }

@@ -1,5 +1,7 @@
 package com.clinica.controller;
 
+import java.util.Map;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -10,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.clinica.dto.LoginRequest;
 import com.clinica.dto.LoginResponse;
 import com.clinica.dto.RegistroPacienteRequest;
+import com.clinica.dto.RegistroUsuarioRequest;
 import com.clinica.service.AuthService;
 
 import jakarta.validation.Valid;
@@ -30,6 +33,16 @@ public class AuthController {
 
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body("Cuenta del paciente creada correctamente");
+    }
+
+    @PostMapping("/registro-usuario")
+    public ResponseEntity<Map<String, String>> registrarUsuario(
+            @Valid @RequestBody RegistroUsuarioRequest request) {
+
+        authService.registrarUsuario(request);
+
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(Map.of("mensaje", "Usuario creado correctamente"));
     }
 
     @PostMapping("/login")

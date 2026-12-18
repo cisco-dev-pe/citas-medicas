@@ -11,6 +11,10 @@
     + Nueva cita
   </button>
 
+  <div class="mensaje" [class.error]="mensajeEsError" [class.exito]="!mensajeEsError" *ngIf="mensaje">
+    {{ mensaje }}
+  </div>
+
   <div class="formulario" *ngIf="mostrarFormulario">
 
     <h2>{{ modoEdicion ? 'Editar cita' : 'Registrar cita' }}</h2>
@@ -19,40 +23,79 @@
 
       <div>
         <label>Paciente</label>
-        <select [(ngModel)]="nuevaCita.pacienteId" name="pacienteId">
+        <select
+          [(ngModel)]="nuevaCita.pacienteId"
+          (blur)="tocar('pacienteId')"
+          (change)="tocar('pacienteId')"
+          [class.invalido]="mostrarError('pacienteId')"
+          name="pacienteId">
           <option [ngValue]="0">Seleccionar paciente</option>
           <option *ngFor="let paciente of pacientes" [ngValue]="paciente.id">
             {{ paciente.nombres }} {{ paciente.apellidos }}
           </option>
         </select>
+        <small class="error-campo" *ngIf="mostrarError('pacienteId')">{{ errores['pacienteId'] }}</small>
       </div>
 
       <div>
         <label>Médico</label>
-        <select [(ngModel)]="nuevaCita.medicoId" name="medicoId">
+        <select
+          [(ngModel)]="nuevaCita.medicoId"
+          (blur)="tocar('medicoId')"
+          (change)="tocar('medicoId')"
+          [class.invalido]="mostrarError('medicoId')"
+          name="medicoId">
           <option [ngValue]="0">Seleccionar médico</option>
           <option *ngFor="let medico of medicos" [ngValue]="medico.id">
             {{ medico.nombres }} {{ medico.apellidos }} ({{ medico.especialidad || 'General' }})
           </option>
         </select>
+        <small class="error-campo" *ngIf="mostrarError('medicoId')">{{ errores['medicoId'] }}</small>
       </div>
 
       <div>
         <label>Fecha</label>
-        <input type="date" [(ngModel)]="nuevaCita.fecha" name="fecha">
+        <input
+          type="date"
+          [min]="hoy"
+          [max]="fechaMaxima"
+          [(ngModel)]="nuevaCita.fecha"
+          (blur)="tocar('fecha')"
+          (change)="tocar('fecha')"
+          [class.invalido]="mostrarError('fecha')"
+          name="fecha">
+        <small class="error-campo" *ngIf="mostrarError('fecha')">{{ errores['fecha'] }}</small>
       </div>
 
       <div>
         <label>Hora</label>
-        <input type="time" [(ngModel)]="nuevaCita.hora" name="hora">
+        <input
+          type="time"
+          [(ngModel)]="nuevaCita.hora"
+          (blur)="tocar('hora')"
+          (change)="tocar('hora')"
+          [class.invalido]="mostrarError('hora')"
+          name="hora">
+        <small class="error-campo" *ngIf="mostrarError('hora')">{{ errores['hora'] }}</small>
       </div>
 
       <div>
         <label>Motivo</label>
-        <input type="text" [(ngModel)]="nuevaCita.motivo" name="motivo" placeholder="Ej. Consulta general">
+        <input
+          type="text"
+          maxlength="300"
+          [(ngModel)]="nuevaCita.motivo"
+          (blur)="tocar('motivo')"
+          [class.invalido]="mostrarError('motivo')"
+          name="motivo"
+          placeholder="Ej. Consulta general">
+        <small class="error-campo" *ngIf="mostrarError('motivo')">{{ errores['motivo'] }}</small>
       </div>
 
-      <button type="button" (click)="modoEdicion ? actualizarCita() : registrarCita()">
+      <button
+        type="button"
+        [disabled]="!formularioValido || guardando"
+        (click)="guardarCita()">
         {{ modoEdicion ? 'Actualizar cita' : 'Guardar cita' }}
       </button>
 
@@ -109,12 +152,8 @@
       Cargando citas...
     </p>
 
-    <p *ngIf="!cargando && citas.length === 0 && !mensaje">
+    <p *ngIf="!cargando && citas.length === 0">
       No hay citas registradas.
-    </p>
-
-    <p *ngIf="mensaje">
-      {{ mensaje }}
     </p>
 
   </div>

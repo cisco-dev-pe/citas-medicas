@@ -7,6 +7,7 @@ import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
 
 import lombok.Getter;
 import lombok.Setter;
@@ -31,6 +32,7 @@ public class CitaRequest {
     private LocalTime hora;
 
     @NotBlank(message = "El motivo de la cita es obligatorio")
+    @Size(max = 300, message = "El motivo no puede superar 300 caracteres")
     private String motivo;
 
 }

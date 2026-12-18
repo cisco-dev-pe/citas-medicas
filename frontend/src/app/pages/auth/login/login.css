@@ -92,3 +92,13 @@ button:hover {
   color: #94a3b8;
   font-size: 12px;
 }
+
+.form-group .error-campo {
+  display: block;
+  margin-top: 6px;
+}
+
+.login-card .mensaje {
+  margin-top: 0;
+  text-align: center;
+}

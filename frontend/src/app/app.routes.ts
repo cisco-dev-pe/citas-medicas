@@ -25,6 +25,22 @@ export const routes: Routes = [
     data: { rol: 'ADMIN' }
   },
   {
+    path: 'admin/usuarios',
+    loadComponent: () =>
+      import('./pages/admin/usuarios/registrar-usuario')
+        .then(m => m.RegistrarUsuario),
+    canActivate: [authGuard, roleGuard],
+    data: { rol: 'ADMIN' }
+  },
+  {
+    path: 'admin/especialidades',
+    loadComponent: () =>
+      import('./pages/especialidades/lista-especialidades/lista-especialidades')
+        .then(m => m.ListaEspecialidades),
+    canActivate: [authGuard, roleGuard],
+    data: { rol: 'ADMIN' }
+  },
+  {
     path: 'admin/citas',
     loadComponent: () =>
       import('./pages/citas/lista-citas/lista-citas')

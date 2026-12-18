@@ -9,4 +9,6 @@ import com.clinica.entity.Usuario;
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
     Optional<Usuario> findByUsername(String username);
+
+    boolean existsByPacienteId(Long pacienteId);
 }

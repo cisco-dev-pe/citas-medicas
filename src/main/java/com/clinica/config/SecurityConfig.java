@@ -12,7 +12,9 @@ import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import com.clinica.entity.Usuario;
@@ -37,7 +39,7 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(List.of("http://localhost:4200"));
+        configuration.setAllowedOrigins(List.of("http://localhost:4200", "http://127.0.0.1:4200"));
 
         configuration.setAllowedMethods(
             List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
@@ -68,13 +70,17 @@ public class SecurityConfig {
                 session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
 
+            .exceptionHandling(ex -> ex
+                .authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED))
+            )
+
             .authorizeHttpRequests(auth -> auth
 
                 // Login público
                 .requestMatchers("/api/auth/login", "/error").permitAll()
 
-                // Registro de pacientes exclusivo de ADMIN
-                .requestMatchers("/api/auth/registro-paciente").hasRole("ADMIN")
+                // Registro de pacientes y usuarios exclusivo de ADMIN
+                .requestMatchers("/api/auth/registro-paciente", "/api/auth/registro-usuario").hasRole("ADMIN")
 
                 // Consultar médicos
                 .requestMatchers(

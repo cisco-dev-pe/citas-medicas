@@ -1,0 +1,276 @@
+/* CONTENEDOR PRINCIPAL */
+.container {
+  padding: 35px;
+  max-width: 1400px;
+  margin: 0 auto;
+  color: #1e293b;
+  font-family: Arial, sans-serif;
+}
+
+.container h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: #0f172a;
+}
+
+.container > p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+/* BOTÓN NUEVO PACIENTE */
+.btn-nuevo {
+  background: #0d9488;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-bottom: 25px;
+}
+
+.btn-nuevo:hover {
+  background: #0f766e;
+  transform: translateY(-1px);
+}
+
+/* FORMULARIO */
+.formulario {
+  background: white;
+  padding: 28px;
+  border-radius: 14px;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.07);
+  border: 1px solid #e2e8f0;
+  margin-bottom: 30px;
+  animation: aparecer 0.25s ease;
+}
+
+.formulario h2 {
+  font-size: 20px;
+  color: #0f172a;
+  margin: 0 0 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+/* DISTRIBUCIÓN DE CAMPOS */
+.formulario form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.formulario form > div {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.formulario label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+/* INPUTS */
+.formulario input,
+.formulario select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+  font-size: 14px;
+  color: #1e293b;
+  outline: none;
+  transition: 0.2s;
+}
+
+.formulario input:focus {
+  border-color: #0d9488;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+/* BOTONES DEL FORMULARIO */
+.formulario button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+  margin-top: 8px;
+}
+
+.formulario button:first-of-type {
+  background: #0d9488;
+  color: white;
+}
+
+.formulario button:first-of-type:hover {
+  background: #0f766e;
+}
+
+.formulario button:last-of-type {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.formulario button:last-of-type:hover {
+  background: #cbd5e1;
+}
+
+/* TABLA */
+.table-container {
+  background: white;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+thead {
+  background: #f1f5f9;
+}
+
+th {
+  padding: 16px;
+  color: #475569;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+td {
+  padding: 16px;
+  border-top: 1px solid #e2e8f0;
+  font-size: 13px;
+  color: #334155;
+}
+
+tbody tr:hover {
+  background: #f8fafc;
+}
+
+/* BOTÓN EDITAR DE LA TABLA */
+td button {
+  background: #e0f2fe;
+  color: #0369a1;
+  border: none;
+  padding: 8px 13px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+td button:hover {
+  background: #bae6fd;
+}
+
+/* MENSAJES */
+.table-container > p {
+  padding: 15px 20px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* BOTÓN VOLVER AL DASHBOARD */
+.btn-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #e2e8f0;
+  color: #334155;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 22px;
+  transition: 0.2s;
+}
+
+.btn-volver:hover {
+  background: #cbd5e1;
+  transform: translateX(-3px);
+}
+
+.acciones {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-editar {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-desactivar {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-editar:hover {
+  background: #1d4ed8;
+}
+
+.btn-desactivar:hover {
+  background: #b91c1c;
+}
+/* ANIMACIÓN */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .container {
+    padding: 20px;
+  }
+
+  .formulario form {
+    grid-template-columns: 1fr;
+  }
+
+  .formulario {
+    padding: 20px;
+  }
+}
+.nota {
+  margin: 20px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
